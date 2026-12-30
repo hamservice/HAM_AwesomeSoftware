@@ -49,8 +49,19 @@ jobs:
           command: monitor
           args: --project-name=${{ github.repository }}
 
+      # 新增：检查 snyk.sarif 是否存在
+      - name: Check for SARIF report
+        id: sarif-check
+        run: |
+          if [ -f "snyk.sarif" ]; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "::notice::snyk.sarif not generated, skipping upload."
+          fi
+
       # 3️⃣ 将扫描结果上传到 GitHub Security 选项卡
       - name: Upload result to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: snyk.sarif
