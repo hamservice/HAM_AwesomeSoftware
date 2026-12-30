@@ -9,22 +9,12 @@ import { defineNavbarConfig } from 'vuepress-theme-plume'
 export const zhNavbar = defineNavbarConfig([
 
   { text: '首页', link: '/' },
-  { text: '博客', link: '/blog/' },
-  { text: '标签', link: '/blog/tags/' },
-  { text: '归档', link: '/blog/archives/' },
-  {
-    text: '笔记',
-    items: [{ text: '示例', link: '/demo/README.md' }]
-  },
+  { text: '推荐', link: '/awesome_zh_cn/' },
+  { text: '归档', link: '/archives/' },
 ])
 export const enNavbar = defineNavbarConfig([
 
   { text: '首页', link: '/en/' },
-  { text: '博客', link: '/en/blog/' },
-  { text: '标签', link: '/en/blog/tags/' },
-  { text: '归档', link: '/en/blog/archives/' },
-  {
-    text: '笔记',
-    items: [{ text: '示例', link: '/en/demo/README.md' }]
-  },
+  { text: '推荐', link: '/en/awesome_en_us/' },
+  { text: '归档', link: '/en/archives/' },
 ])

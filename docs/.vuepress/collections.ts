@@ -28,19 +28,19 @@ import { defineCollection, defineCollections } from 'vuepress-theme-plume'
 
 /* =================== locale: zh-CN ======================= */
 
-const zhBlog = defineCollection({
-  type: 'post',
-  dir: 'blog',
-  title: 'Blog',
-  link: '/blog/',
-})
-
 const zhAwesome = defineCollection({
   type: 'doc',
   dir: 'awesome_zh_cn',
   linkPrefix: '/awesome_zh_cn',
   title: '推荐',
-  sidebar: ['', 'foo', 'bar'],
+  sidebar: [
+    { text: '开始', link: 'intro/', items: [
+    'Do_you_need_to_see_this/',
+    ] },
+    { text: '电脑端', link: 'PC/' },
+    { text: '移动端', link: 'Mobile/' },
+    { text: '其他', link: 'Other/' },
+  ],
   // 根据文件结构自动生成侧边栏
   // sidebar: 'auto',
 })
@@ -51,19 +51,15 @@ export const zhCollections = defineCollections([
 
 /* =================== locale: en-US ======================= */
 
-const enBlog = defineCollection({
-  type: 'post',
-  dir: 'blog',
-  title: 'Blog',
-  link: '/blog/',
-})
-
 const enAwesome = defineCollection({
   type: 'doc',
   dir: 'awesome_en_us',
   linkPrefix: '/awesome_en_us',
   title: 'Recommended',
-  sidebar: ['', 'foo', 'bar'],
+  sidebar: ['',
+    'foo',
+    'bar'
+  ],
   // 根据文件结构自动生成侧边栏
   // sidebar: 'auto',
 })
