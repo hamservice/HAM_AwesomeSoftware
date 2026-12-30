@@ -24,22 +24,22 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'pnpm'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 1️⃣ 一次性扫描，生成 SARIF 供 GitHub Code Scanning 展示
+      # 1️⃣ Snyk test：添加 --all-projects 以扫描 pnpm workspace
       - name: Run Snyk to check for vulnerabilities
         uses: snyk/actions/node@master
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
-          args: --severity-threshold=high --sarif-file-output=snyk.sarif
+          args: --all-projects --severity-threshold=high --sarif-file-output=snyk.sarif
 
-      # 2️⃣ 上传项目快照，实现持续监控与新漏洞告警
+      # 2️⃣ Snyk monitor：同样需要添加 --all-projects
       - name: Run Snyk monitor for continuous tracking
         uses: snyk/actions/node@master
         continue-on-error: true
@@ -47,9 +47,9 @@ jobs:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           command: monitor
-          args: --project-name=${{ github.repository }}
+          args: --all-projects --project-name=${{ github.repository }}
 
-      # 新增：检查 snyk.sarif 是否存在
+      # 3️⃣ 检查 SARIF 文件是否存在（保留，用于防御性编程）
       - name: Check for SARIF report
         id: sarif-check
         run: |
@@ -60,8 +60,9 @@ jobs:
             echo "::notice::snyk.sarif not generated, skipping upload."
           fi
 
-      # 3️⃣ 将扫描结果上传到 GitHub Security 选项卡
+      # 4️⃣ 仅在文件存在时上传
       - name: Upload result to GitHub Code Scanning
+        if: steps.sarif-check.outputs.exists == 'true'
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: snyk.sarif
