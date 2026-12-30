@@ -35,19 +35,18 @@ const zhBlog = defineCollection({
   link: '/blog/',
 })
 
-const zhDemoDoc = defineCollection({
+const zhAwesome = defineCollection({
   type: 'doc',
-  dir: 'demo',
-  linkPrefix: '/demo',
-  title: 'Demo',
+  dir: 'awesome_zh_cn',
+  linkPrefix: '/awesome_zh_cn',
+  title: '推荐',
   sidebar: ['', 'foo', 'bar'],
   // 根据文件结构自动生成侧边栏
   // sidebar: 'auto',
 })
 
 export const zhCollections = defineCollections([
-  zhBlog,
-  zhDemoDoc,
+  zhAwesome,
 ])
 
 /* =================== locale: en-US ======================= */
@@ -59,18 +58,17 @@ const enBlog = defineCollection({
   link: '/blog/',
 })
 
-const enDemoDoc = defineCollection({
+const enAwesome = defineCollection({
   type: 'doc',
-  dir: 'demo',
-  linkPrefix: '/demo',
-  title: 'Demo',
+  dir: 'awesome_en_us',
+  linkPrefix: '/awesome_en_us',
+  title: 'Recommended',
   sidebar: ['', 'foo', 'bar'],
   // 根据文件结构自动生成侧边栏
   // sidebar: 'auto',
 })
 
 export const enCollections = defineCollections([
-  enBlog,
-  enDemoDoc,
+  enAwesome,
 ])
 

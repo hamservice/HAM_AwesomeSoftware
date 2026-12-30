@@ -1,8 +1,7 @@
 ---
 pageLayout: home
 config:
-  -
-    type: hero
+  - type: hero
     full: true
     forceDark: true
     effect: lightning
@@ -11,12 +10,11 @@ config:
       tagline: VuePress Next Theme
       text: A simple, feature-rich, document & blog
       actions:
-        -
-          theme: brand
+        - theme: brand
           text: Blog
           link: /en/blog/
-        -
-          theme: alt
+        - theme: alt
           text: Github →
           link: https://github.com/pengzhanbo/vuepress-theme-plume
+title: Home
 ---

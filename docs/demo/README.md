@@ -1,5 +1,7 @@
 ---
 title: Demo
+createTime: 2026/12/29 19:57:08
+permalink: /demo/
 ---
 
 - [bar](./bar.md)
