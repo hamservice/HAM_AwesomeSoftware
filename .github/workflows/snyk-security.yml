@@ -47,7 +47,7 @@ jobs:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           command: monitor
-          args: --all-projects --project-name=${{ github.repository }}
+          args: --all-projects
 
       # 3️⃣ 检查 SARIF 文件是否存在（保留，用于防御性编程）
       - name: Check for SARIF report
